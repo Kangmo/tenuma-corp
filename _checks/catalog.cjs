@@ -26,6 +26,7 @@ const pairs = [
     page.setDefaultTimeout(3500);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
+    const connectorURL = new URL("tenuma-dbms.html#connectors", baseURL).href;
     const stylesheets = new Set();
     const ids = {},
       links = [];
@@ -36,7 +37,16 @@ const pairs = [
       const css = new URL(await page.locator('link[rel="stylesheet"]').getAttribute("href"), baseURL);
       assert(css.searchParams.get("v"), "Missing stylesheet revision in " + file);
       stylesheets.add(css.href);
-      if (products.indexOf(file) < 2) {
+      const database = file === "tenuma-dbms.html";
+      assert.equal(await page.locator(".driver-grid").count(), database ? 1 : 0, file + " driver lists");
+      const connectorLinks = await page
+        .locator('a[href$="#connectors"]')
+        .evaluateAll((els) => els.map((el) => el.href));
+      assert(
+        connectorLinks.length && connectorLinks.every((href) => href === connectorURL),
+        file + " connector links",
+      );
+      if (database) {
         const pairsOnPage = await page
           .locator("#connectors dl div")
           .evaluateAll((rows) =>
@@ -49,6 +59,8 @@ const pairs = [
         const content = await page.locator("#connectors").innerText();
         for (const label of ["TCP/IP", "Unix sockets", "Shared memory", "Linux x86-64"])
           assert(content.includes(label), label);
+      }
+      if (database || file === "index.html") {
         const labels = await page
           .locator("[aria-label], [alt]")
           .evaluateAll((elements) =>
@@ -65,8 +77,7 @@ const pairs = [
           0,
         );
         if (file === "index.html") {
-          await page.getByRole("link", { name: "View client connectors", exact: true }).press("Enter");
-          assert.equal(new URL(page.url()).hash, "#connectors");
+          assert.equal(await page.locator(".product-db + .product-term").count(), 1);
           assert.equal(
             await page.locator(".hero-art span").evaluate((el) => getComputedStyle(el, "::before").content),
             "none",
@@ -99,6 +110,10 @@ const pairs = [
       if (url.hash) assert(ids[file]?.has(url.hash.slice(1)), link);
       if (!ids[file]) assert((await page.request.get(link)).ok(), link);
     }
+    await page.goto("index.html");
+    await page.getByRole("link", { name: "View client connectors", exact: true }).press("Enter");
+    await page.waitForURL(connectorURL);
+    assert(await page.locator("#connectors:target").isVisible());
     await page.goto("index.html");
     assert.doesNotMatch(await page.locator(".product-cloud").innerText(), /edge functions|multi-region/i);
     await page.getByRole("link", { name: "Explore Tenuma Cloud", exact: true }).click();

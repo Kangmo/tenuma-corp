@@ -9,3 +9,5 @@
 2027-01-01 — Connector copy, reviewed. Removed the visible pass total, the ARIA copies, the CSS check and both links to the count-bearing source image. Validated the hero jump by keyboard and pointer. Confirmed the 14 drivers and three transports on both pages. No changes to the benchmark or terminal graphics.
 
 2027-01-01 — Cache correction, reviewed. All stylesheet references use the same revision of style.css. No changes to site routing, DNS or TLS. The old cache hit seen after 64b1add is bypassed by new page loads.
+
+2027-01-01 — Single connector list, reviewed. All connector links resolve to tenuma-dbms.html#connectors. Checked that the homepage anchor inventory and overflow checks run before leaving for the DBMS page. The DBMS and TermStudio product rows are adjacent. Other content and the stylesheet are unchanged.
