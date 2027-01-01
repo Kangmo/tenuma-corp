@@ -26,12 +26,16 @@ const pairs = [
     page.setDefaultTimeout(3500);
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
+    const stylesheets = new Set();
     const ids = {},
       links = [];
     for (const file of products) {
       const r = await page.goto(file);
       assert.equal(r.status(), 200, file);
       assert.equal(await page.locator("h1").count(), 1);
+      const css = new URL(await page.locator('link[rel="stylesheet"]').getAttribute("href"), baseURL);
+      assert(css.searchParams.get("v"), "Missing stylesheet revision in " + file);
+      stylesheets.add(css.href);
       if (products.indexOf(file) < 2) {
         const pairsOnPage = await page
           .locator("#connectors dl div")
@@ -87,6 +91,7 @@ const pairs = [
         );
       }
     }
+    assert.equal(stylesheets.size, 1, "Shared stylesheet must have the same URL on all pages");
     for (const link of new Set(links)) {
       const url = new URL(link);
       if (url.origin !== new URL(baseURL).origin) continue;

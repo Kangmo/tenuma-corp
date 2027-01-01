@@ -7,3 +7,5 @@
 2027-01-01 — Self-hosted scope, reviewed. The cloud metadata, six service descriptions and linked summaries are consistent with the self-hosting documentation. Resolved the external analytics false positive from 423c0a1. The checks still reject local app scripts and removed controls.
 
 2027-01-01 — Connector copy, reviewed. Removed the visible pass total, the ARIA copies, the CSS check and both links to the count-bearing source image. Validated the hero jump by keyboard and pointer. Confirmed the 14 drivers and three transports on both pages. No changes to the benchmark or terminal graphics.
+
+2027-01-01 — Cache correction, reviewed. All stylesheet references use the same revision of style.css. No changes to site routing, DNS or TLS. The old cache hit seen after 64b1add is bypassed by new page loads.
