@@ -5,3 +5,5 @@
 2027-01-01 — Six core cloud features, reviewed. Traced home and DBMS links into the cloud hero, the features anchor, six visible articles, and keyboard navigation back to DBMS. Removed the orphan script, controls and styles. Checked the shared use-case grid against the other pages and the connector list against the original driver pairs. No outstanding defects or backend changes.
 
 2027-01-01 — Self-hosted scope, reviewed. The cloud metadata, six service descriptions and linked summaries are consistent with the self-hosting documentation. Resolved the external analytics false positive from 423c0a1. The checks still reject local app scripts and removed controls.
+
+2027-01-01 — Connector copy, reviewed. Removed the visible pass total, the ARIA copies, the CSS check and both links to the count-bearing source image. Validated the hero jump by keyboard and pointer. Confirmed the 14 drivers and three transports on both pages. No changes to the benchmark or terminal graphics.

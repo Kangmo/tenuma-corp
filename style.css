@@ -849,7 +849,7 @@ a:focus-visible {
 }
 .transports {
   list-style: none;
-  margin: 24px 0 36px;
+  margin: 24px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -871,32 +871,6 @@ a:focus-visible {
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.test-report {
-  background: #e1f3eb;
-  color: #105748;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  text-decoration: none;
-  padding: 14px 18px 14px 14px;
-  max-width: 390px;
-}
-.test-report b {
-  margin-left: auto;
-  font-size: 20px;
-}
-.test-report small {
-  display: block;
-  margin-top: 6px;
-  font-size: 13px;
-}
-.test-report img {
-  object-fit: contain;
-  box-shadow: 0 3px 9px #0d263530;
-}
-.test-report:hover {
-  background: #cef0e2;
 }
 .driver-grid {
   margin: 0;
@@ -955,22 +929,6 @@ a:focus-visible {
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .connector-intro {
-    display: grid;
-    grid-template-columns: 1fr minmax(260px, 35%);
-    column-gap: 35px;
-    align-items: center;
-  }
-  .connector-intro > * {
-    grid-column: 1;
-  }
-  .transports {
-    margin: 0;
-  }
-  .test-report {
-    grid-column: 2;
-    grid-row: 1/5;
-  }
   .drivers-jump {
     display: block;
     margin: 18px 0 0;
@@ -1021,12 +979,6 @@ a:focus-visible {
   .cloud-art {
     max-width: 460px;
   }
-  .connector-intro {
-    display: block;
-  }
-  .test-report {
-    margin-top: 24px;
-  }
 }
 @media (max-width: 600px) {
   .driver-grid {
@@ -1043,19 +995,6 @@ a:focus-visible {
   }
   .driver-grid dt {
     font-size: 17px;
-  }
-  .test-report {
-    gap: 12px;
-    padding: 12px;
-  }
-  .test-report strong {
-    font-size: 14px;
-  }
-  .test-report small {
-    font-size: 12px;
-  }
-  .test-report b {
-    font-size: 16px;
   }
   .product-copy h2 {
     font-size: clamp(36px, 9.4vw, 43px);
@@ -1074,10 +1013,6 @@ a:focus-visible {
   .site-header .nav-cta {
     font-size: 11px;
     padding: 10px 8px;
-  }
-  .test-report img {
-    width: 40px;
-    height: 50px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1127,18 +1062,6 @@ a:focus-visible {
   font-weight: 650;
   color: #a7e8d6;
   margin-top: -10px;
-}
-.hero-art span::before {
-  content: "✓";
-  border-radius: 50%;
-  font-size: 12px;
-  font-weight: 850;
-  display: grid;
-  place-items: center;
-  width: 19px;
-  height: 19px;
-  background: var(--mint);
-  color: #0d2635;
 }
 .hero-art:hover span {
   text-decoration: underline;

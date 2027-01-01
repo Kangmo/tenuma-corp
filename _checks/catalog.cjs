@@ -43,9 +43,31 @@ const pairs = [
           );
         assert.deepEqual(pairsOnPage, pairs);
         const content = await page.locator("#connectors").innerText();
-        for (const label of ["TCP/IP", "Unix sockets", "Shared memory", "42 of 42", "Linux x86-64"])
+        for (const label of ["TCP/IP", "Unix sockets", "Shared memory", "Linux x86-64"])
           assert(content.includes(label), label);
-        assert.equal(await page.locator('#connectors a[href="assets/tenuma-connectors.jpg"]').count(), 1);
+        const labels = await page
+          .locator("[aria-label], [alt]")
+          .evaluateAll((elements) =>
+            elements.map((el) => [el.getAttribute("aria-label"), el.getAttribute("alt")].join(" ")),
+          );
+        assert.doesNotMatch(
+          [await page.locator("body").innerText(), ...labels].join(" "),
+          /(?:checks?|tests?)\s+passed|\b4[23]\s*(?:of|\/)\s*4[23]\b/i,
+        );
+        assert.equal(
+          await page
+            .locator('[href*="tenuma-connectors.jpg"], [src*="tenuma-connectors.jpg"], .test-report')
+            .count(),
+          0,
+        );
+        if (file === "index.html") {
+          await page.getByRole("link", { name: "View client connectors", exact: true }).press("Enter");
+          assert.equal(new URL(page.url()).hash, "#connectors");
+          assert.equal(
+            await page.locator(".hero-art span").evaluate((el) => getComputedStyle(el, "::before").content),
+            "none",
+          );
+        }
       }
       assert(await page.locator('nav a[href="tenuma-cloud.html"]').count());
       assert(await page.locator('nav a[href="termstudio.html"]').count());

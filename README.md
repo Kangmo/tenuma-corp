@@ -1,6 +1,6 @@
 # Tenuma website
 
-GitHub Pages publishes the static HTML in the root of main at tenuma.ai. Keep CNAME intact. Each product has its own HTML page, with shared styling in style.css and illustrations in assets. The home and database pages each contain a readable client compatibility table. Keep both in sync with the original report.
+GitHub Pages publishes the static HTML in the root of main at tenuma.ai. Keep CNAME intact. Each product has its own HTML page, with shared styling in style.css and illustrations in assets. The home and database pages each contain a readable client compatibility table. Keep the driver names in sync with the source image in _checks. Leave the test count out of the site.
 
 The cloud overview describes six core features in static HTML. Keep it focused on product design and consistent with the home and database pages.
 
