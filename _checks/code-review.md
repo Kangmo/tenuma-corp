@@ -15,3 +15,5 @@
 2027-01-01 — Homepage summary, reviewed. Verified the three connection types, the single sentence against each original family, and the unchanged driver list on the database page. The spacing rule applies only inside the homepage DBMS product. All pages share the same stylesheet revision.
 
 2027-01-01 — Product order, reviewed. The product labels and reading order match the navigation. Both use-case lists place Cloud second. TermStudio carries 03 on the product and pricing sections. Verified that prices, product copy, links and assets are unchanged.
+
+2027-01-01 — Compatibility and deployments, reviewed. Both pages put compatibility before the site links. Checked that the old grid styles have no remaining consumers, that all four pages use the updated stylesheet revision and that the shared Cloud link opens the product page. No outstanding defects.

@@ -3,21 +3,29 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const baseURL = process.argv[2] || "http://127.0.0.1:8384/";
 const products = ["index.html", "tenuma-dbms.html", "tenuma-cloud.html", "termstudio.html"];
-const pairs = [
-  ["C", "libpq"],
-  ["C++", "libpqxx"],
-  ["ODBC", "psqlODBC · ANSI and Unicode"],
-  ["Java / JDBC", "pgJDBC"],
-  ["Java / R2DBC", "R2DBC PostgreSQL"],
-  ["Python", "Psycopg"],
-  ["JavaScript / TypeScript", "node-postgres · JS and native"],
-  ["C# / .NET", "Npgsql"],
-  ["Dart", "postgres"],
-  ["Rust", "SQLx"],
-  ["Ruby", "pg"],
-  ["Swift", "PostgresNIO"],
-  ["Go", "pgx"],
-  ["PHP", "ext/pgsql and PDO_PGSQL"],
+const clientTerms = [
+  "C",
+  "C++",
+  "ODBC",
+  "Java",
+  "JDBC",
+  "R2DBC",
+  "Python",
+  "JavaScript",
+  "TypeScript",
+  "C#",
+  ".NET",
+  "Dart",
+  "Rust",
+  "Ruby",
+  "Swift",
+  "Go",
+  "PHP",
+];
+const deploymentLinks = [
+  ["Agentpla", "https://agentpla.com"],
+  ["Mugosu", "https://mugosu.com"],
+  ["Tenuma Cloud", "tenuma-cloud.html"],
 ];
 (async () => {
   const browser = await chromium.launch();
@@ -38,7 +46,7 @@ const pairs = [
       assert(css.searchParams.get("v"), "Missing stylesheet revision in " + file);
       stylesheets.add(css.href);
       const database = file === "tenuma-dbms.html";
-      assert.equal(await page.locator(".driver-grid").count(), database ? 1 : 0, file + " driver lists");
+      assert.equal(await page.locator(".driver-grid").count(), 0, file + " driver lists");
       const connectorLinks = await page
         .locator('a[href$="#connectors"]')
         .evaluateAll((els) => els.map((el) => el.href));
@@ -46,21 +54,35 @@ const pairs = [
         connectorLinks.length && connectorLinks.every((href) => href === connectorURL),
         file + " connector links",
       );
-      if (database) {
-        const pairsOnPage = await page
-          .locator("#connectors dl div")
-          .evaluateAll((rows) =>
-            rows.map((row) => [
-              row.querySelector("dt").textContent.trim(),
-              row.querySelector("dd").textContent.trim(),
-            ]),
-          );
-        assert.deepEqual(pairsOnPage, pairs);
-        const content = await page.locator("#connectors").innerText();
-        for (const label of ["TCP/IP", "Unix sockets", "Shared memory", "Linux x86-64"])
-          assert(content.includes(label), label);
-      }
       if (database || file === "index.html") {
+        const compatibility = database ? "#connectors" : ".product-db";
+        assert.equal(await page.locator(compatibility + " :is(table, dl)").count(), 0);
+        assert.deepEqual(await page.locator(compatibility + " .transports li").allInnerTexts(), [
+          "TCP/IP",
+          "Unix sockets",
+          "Shared memory",
+        ]);
+        const summary = await page.locator(compatibility + " .transports + p").innerText();
+        // The dot in .NET is part of the platform name.
+        assert.deepEqual(summary.match(/[.?!](?=\s|$)/g), ["."]);
+        const terms = new Set(summary.replace(/\.$/, "").split(/[\s,()]+/));
+        for (const term of clientTerms) assert(terms.has(term), file + " " + term);
+        assert(
+          await page.locator(".customers").evaluate((section) => {
+            const connectors = document.getElementById("connectors");
+            return Boolean(connectors?.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING);
+          }),
+          file + " compatibility before deployments",
+        );
+        if (database) assert.equal(await page.locator("#connectors + .customers").count(), 1);
+        assert.deepEqual(
+          await page
+            .locator(".customer-list a")
+            .evaluateAll((anchors) =>
+              anchors.map((anchor) => [anchor.querySelector("strong").innerText, anchor.getAttribute("href")]),
+            ),
+          deploymentLinks,
+        );
         const labels = await page
           .locator("[aria-label], [alt]")
           .evaluateAll((elements) =>
@@ -96,18 +118,6 @@ const pairs = [
             await page.locator('.price-card:has(a[href="termstudio.html"]) .price-top span').innerText(),
             "03 / DEVELOPER TOOLS",
           );
-          assert.deepEqual(await page.locator(".product-db .transports li").allInnerTexts(), [
-            "TCP/IP",
-            "Unix sockets",
-            "Shared memory",
-          ]);
-          const summary = await page.locator(".product-db .transports + p").innerText();
-          // The dot in .NET is part of the platform name.
-          assert.deepEqual(summary.match(/[.?!](?=\s|$)/g), ["."]);
-          const clientTerms = new Set(summary.replace(/\.$/, "").split(/[\s,()]+/));
-          for (const [family] of pairs) {
-            for (const term of family.split(" / ")) assert(clientTerms.has(term), term);
-          }
           assert.equal(
             await page.locator(".hero-art span").evaluate((el) => getComputedStyle(el, "::before").content),
             "none",

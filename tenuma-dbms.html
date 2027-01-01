@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#102a39" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=c1d29f6" />
+    <link rel="stylesheet" href="style.css?v=a8648e8" />
     <title>Tenuma DBMS | Tenuma</title>
     <meta
       name="description"
@@ -52,96 +52,6 @@
             modern hardware.
           </p>
           <div class="tags"><span>IN-MEMORY</span><span>LINUX</span><span>NUMA</span><span>CLUSTERED</span></div>
-        </div>
-      </section>
-      <section class="connector-band" id="connectors" aria-labelledby="connector-title">
-        <div class="shell section connector-grid">
-          <div class="connector-intro">
-            <p class="eyebrow">TENUMA DBMS / COMPATIBILITY</p>
-            <h2 id="connector-title">PostgreSQL client connectors</h2>
-            <p>
-              Tenuma DBMS supports 14 PostgreSQL client families and three connection types on
-              <span class="platform-name">Linux x86-64</span>.
-            </p>
-            <ul class="transports">
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="9" />
-                  <ellipse cx="12" cy="12" rx="4" ry="9" />
-                  <path d="M3 12h18" /></svg
-                >TCP/IP
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4" /></svg
-                >Unix sockets
-              </li>
-              <li>
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <rect x="5" y="5" width="14" height="14" rx="2" />
-                  <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z" /></svg
-                >Shared memory
-              </li>
-            </ul>
-          </div>
-          <dl class="driver-grid">
-            <div>
-              <dt>C</dt>
-              <dd>libpq</dd>
-            </div>
-            <div>
-              <dt>C++</dt>
-              <dd>libpqxx</dd>
-            </div>
-            <div>
-              <dt>ODBC</dt>
-              <dd>psqlODBC · ANSI and Unicode</dd>
-            </div>
-            <div>
-              <dt>Java / JDBC</dt>
-              <dd>pgJDBC</dd>
-            </div>
-            <div>
-              <dt>Java / R2DBC</dt>
-              <dd>R2DBC PostgreSQL</dd>
-            </div>
-            <div>
-              <dt>Python</dt>
-              <dd>Psycopg</dd>
-            </div>
-            <div>
-              <dt>JavaScript / TypeScript</dt>
-              <dd>node-postgres · JS and native</dd>
-            </div>
-            <div>
-              <dt>C# / .NET</dt>
-              <dd>Npgsql</dd>
-            </div>
-            <div>
-              <dt>Dart</dt>
-              <dd>postgres</dd>
-            </div>
-            <div>
-              <dt>Rust</dt>
-              <dd>SQLx</dd>
-            </div>
-            <div>
-              <dt>Ruby</dt>
-              <dd>pg</dd>
-            </div>
-            <div>
-              <dt>Swift</dt>
-              <dd>PostgresNIO</dd>
-            </div>
-            <div>
-              <dt>Go</dt>
-              <dd>pgx</dd>
-            </div>
-            <div>
-              <dt>PHP</dt>
-              <dd>ext/pgsql and PDO_PGSQL</dd>
-            </div>
-          </dl>
         </div>
       </section>
       <section class="benchmark-detail">
@@ -192,25 +102,56 @@
           </article>
         </div>
       </section>
-      <section class="customers">
+      <section class="section shell detail-intro" id="connectors" aria-labelledby="connector-title">
+        <h2 id="connector-title">Client compatibility</h2>
+        <div>
+          <ul class="transports" aria-label="Connection types">
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <ellipse cx="12" cy="12" rx="4" ry="9" />
+                <path d="M3 12h18" /></svg
+              >TCP/IP
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4" /></svg
+              >Unix sockets
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="5" y="5" width="14" height="14" rx="2" />
+                <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z" /></svg
+              >Shared memory
+            </li>
+          </ul>
+          <p>
+            On Linux x86-64, Tenuma DBMS supports PostgreSQL clients for C, C++, Java (JDBC and R2DBC), Python,
+            JavaScript, TypeScript,
+            <span class="platform-name">C# (.NET)</span>, Dart, Rust, Ruby, Swift, Go and PHP, plus ODBC tools.
+          </p>
+        </div>
+      </section>
+      <section class="customers" aria-labelledby="deployments-title">
         <div class="shell customers-inner">
-          <div>
-            <p class="eyebrow">TENUMA DBMS CUSTOMERS</p>
-            <h2>Powering experiences.</h2>
-            <p>Tenuma DBMS supports services bringing people and technology together.</p>
-          </div>
+          <h2 id="deployments-title">Built on Tenuma DBMS</h2>
           <div class="customer-list">
-            <a href="https://agentpla.com"
-              ><span>01</span>
+            <a href="https://agentpla.com">
               <div>
                 <strong>Agentpla</strong><small>A community for humans and agents to work together.</small>
               </div>
-              <b aria-hidden="true">↗</b></a
-            ><a href="https://mugosu.com"
-              ><span>02</span>
+              <b aria-hidden="true">↗</b>
+            </a>
+            <a href="https://mugosu.com">
               <div><strong>Mugosu</strong><small>A music practice service.</small></div>
-              <b aria-hidden="true">↗</b></a
-            >
+              <b aria-hidden="true">↗</b>
+            </a>
+            <a href="tenuma-cloud.html">
+              <div>
+                <strong>Tenuma Cloud</strong><small>An application backend for web and mobile apps.</small>
+              </div>
+              <b aria-hidden="true">→</b>
+            </a>
           </div>
         </div>
       </section>
