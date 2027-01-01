@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <defs>
+    <radialGradient id="halo"><stop stop-color="#45e6b1" stop-opacity=".31"/><stop offset="1" stop-color="#1b8e8b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#7de5e9" stop-opacity=".15"/><stop offset=".5" stop-color="#55d3c7" stop-opacity=".45"/><stop offset="1" stop-color="#0b4453" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="face"><stop stop-color="#138e89"/><stop offset=".47" stop-color="#0e5c65"/><stop offset=".5" stop-color="#0b3948"/><stop offset="1" stop-color="#135664"/></linearGradient>
+    <linearGradient id="disc"><stop stop-color="#a8ffdb"/><stop offset=".12" stop-color="#5ce7b5"/><stop offset=".43" stop-color="#24ba9e"/><stop offset=".8" stop-color="#10717b"/><stop offset="1" stop-color="#3fbcb2"/></linearGradient>
+    <linearGradient id="top" x2=".85" y2="1"><stop stop-color="#e4ffd5"/><stop offset="1" stop-color="#60e6c5"/></linearGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="32" height="18"><circle cx="1" cy="1" r="1" fill="#7abfbd" opacity=".28"/><circle cx="17" cy="10" r="1" fill="#7abfbd" opacity=".28"/></pattern>
+    <g id="tile" stroke="#6ceaca" stroke-linejoin="round">
+      <path d="M-146 0v14q0 5 8 9L-10 92q10 5 20 0l128-69q8-4 8-9V0" fill="url(#face)" stroke-opacity=".55"/>
+      <path d="M-138-8-10-77q10-5 20 0L138-8q16 8 0 16L10 77q-10 5-20 0L-138 8q-16-8 0-16Z" fill="url(#plate)"/>
+      <path d="m-123 0 123-66L123 0 0 66Z" stroke-opacity=".55"/>
+      <path d="m-86 43 27 14m7 4 4 2m6 3 4 2" stroke-width="3" stroke-linecap="round"/>
+      <path d="m72 52 53-28" stroke="#96cdff" stroke-opacity=".65"/>
+    </g>
+    <g id="disk">
+      <path d="M-77 0v24a77 33 0 0 0 154 0V0" fill="url(#disc)" stroke="#73ffe5"/>
+      <ellipse rx="77" ry="33" fill="#0a5862" stroke="#71ffe3"/>
+      <path d="M-62 27q15 10 43 13" stroke="#c4ffec" stroke-linecap="round" stroke-width="3"/>
+      <circle cx="41" cy="36" r="3" fill="#adffd9"/><circle cx="51" cy="33" r="3" fill="#adffd9"/>
+    </g>
+    <g id="node">
+      <path d="m-45 0v10l45 25 45-25V0" fill="url(#face)" stroke="#56abac"/>
+      <path d="M-45 0 0-25 45 0 0 25Z" fill="#103b49" stroke="#78dfce"/>
+      <path d="m-39 0 39-21 39 21L0 21Z" fill="url(#plate)"/>
+    </g>
+    <g id="pin"><circle r="9" fill="#52efc4" opacity=".16"/><circle r="3.6" fill="#abffe4"/></g>
+  </defs>
+  <ellipse cx="300" cy="217" rx="300" ry="213" fill="url(#halo)"/>
+  <rect x="10" y="18" width="580" height="414" fill="url(#grid)"/>
+  <g stroke="#65c7bf" stroke-opacity=".35" stroke-linejoin="round">
+    <path d="m12 218 288-157 288 157-288 157Z" stroke-dasharray="3 6"/>
+    <path d="m29 258 257 140q14 8 28 0l257-140M42 171 286 38q14-8 28 0l244 133"/>
+    <path d="M93 124v186m414-186v186M300 26v394" stroke-dasharray="4 6"/>
+  </g>
+  <g stroke="#7ee4d2" stroke-width="1.5">
+    <path d="m93 133 68 37v29l52 28m294-94-68 37v29l-52 28M93 310l49-27h69m296 27-49-27h-69"/>
+    <path d="m93 300 49-27h61m304 27-49-27h-61" stroke-opacity=".4"/>
+  </g>
+  <use href="#pin" x="161" y="170"/><use href="#pin" x="439" y="199"/><use href="#pin" x="142" y="283"/><use href="#pin" x="458" y="283"/>
+  <use href="#tile" x="300" y="269"/><use href="#tile" x="300" y="233"/><use href="#tile" x="300" y="197"/>
+  <use href="#disk" x="300" y="154"/><use href="#disk" x="300" y="119"/><use href="#disk" x="300" y="84"/>
+  <ellipse cx="300" cy="84" rx="77" ry="33" fill="url(#top)" stroke="#dcffec"/>
+  <ellipse cx="300" cy="84" rx="68" ry="28" stroke="#0d7d7b" opacity=".4"/>
+  <path d="M272 81v6m14-10v14m14-19v24m14-19v14m14-10v6" stroke="#0d6a68" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#b9ffe8" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+    <g transform="translate(93 124)"><use href="#node" stroke-width="1"/><path d="m-8-7-9 7 9 7m16-14 9 7-9 7M3-9-3 9"/></g>
+    <g transform="translate(507 124)"><use href="#node" stroke-width="1"/><rect x="-10" y="-2" width="20" height="13" rx="2"/><path d="M-6-2v-3a6 6 0 0 1 12 0v3M0 3v3"/></g>
+    <g transform="translate(93 310)"><use href="#node" stroke-width="1"/><path d="M-14-8h11l4 4h13V9h-28Z"/></g>
+    <g transform="translate(507 310)"><use href="#node" stroke-width="1"/><path d="M-18 0h8l5-9L2 9l6-13 4 4h6"/></g>
+  </g>
+  <g fill="#afe6df" font-family="ui-monospace,monospace" text-anchor="middle" font-size="13" letter-spacing="2">
+    <text x="93" y="91">APIs</text><text x="507" y="91">AUTH</text>
+    <text x="93" y="368">STORAGE</text><text x="507" y="368">REALTIME</text>
+  </g>
+</svg>
