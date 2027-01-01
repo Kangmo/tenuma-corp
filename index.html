@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#102a39" />
     <title>Tenuma | Software for demanding workloads</title>
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="style.css?v=64b1add" />
+    <link rel="stylesheet" href="style.css?v=c1d29f6" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -73,10 +73,33 @@
             <h2 id="db-title">Tenuma <span>DBMS</span></h2>
             <p class="product-lede">In-memory analytics, built to move.</p>
             <p>
-              A clustered in-memory database management system for Linux servers, designed with NUMA architecture
-              in mind. Run analytical workloads across multi-server environments with a focus on throughput.
+              Tenuma DBMS is a NUMA-aware, in-memory SQL database for clusters of
+              <span class="platform-name">Linux x86-64</span> servers.
             </p>
-            <div class="tags"><span>IN-MEMORY</span><span>LINUX</span><span>NUMA</span><span>CLUSTERED</span></div>
+            <ul class="transports" id="connectors" aria-label="Connection types">
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <ellipse cx="12" cy="12" rx="4" ry="9" />
+                  <path d="M3 12h18" /></svg
+                >TCP/IP
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v4" /></svg
+                >Unix sockets
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="5" y="5" width="14" height="14" rx="2" />
+                  <path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z" /></svg
+                >Shared memory
+              </li>
+            </ul>
+            <p>
+              Tenuma supports PostgreSQL clients for C, C++, Java (JDBC and R2DBC), Python, JavaScript, TypeScript,
+              <span class="platform-name">C# (.NET)</span>, Dart, Rust, Ruby, Swift, Go and PHP, plus ODBC tools.
+            </p>
             <a class="text-link" href="tenuma-dbms.html">Explore Tenuma DBMS <span aria-hidden="true">→</span></a>
             <a class="text-link drivers-jump" href="tenuma-dbms.html#connectors"
               >14 client connectors <span aria-hidden="true">→</span></a

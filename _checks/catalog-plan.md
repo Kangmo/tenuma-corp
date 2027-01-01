@@ -1,9 +1,9 @@
 # Product catalog release
 
-Maintain the static Pages site. Reuse the cloud illustration, hero actions and use-case grid. Present six core services in plain HTML with one sentence each. Replace the workflow link with the database product link. Retire the search, disclosures, extra sections, script and associated styles. Keep the home and database summaries consistent. Use the self-hosted service definitions to bound each description. Retain Tenuma DBMS only as product context, with no dedicated hardware, edge network or managed hosting in the feature list. Remove the duplicate homepage connector section. Link the diagram, product summary and header actions to the single driver list on the database page. Move the graphic with test totals out of the published assets. Version the shared stylesheet link on every page when its contents change to bypass stale browser and CDN copies. Test all pages, including keyboard, mobile and no-script paths.
+Maintain the static Pages site. Reuse the cloud illustration, hero actions and use-case grid. Present six core services in plain HTML with one sentence each. Replace the workflow link with the database product link. Retire the search, disclosures, extra sections, script and associated styles. Keep the home and database summaries consistent. Use the self-hosted service definitions to bound each description. Retain Tenuma DBMS only as product context, with no dedicated hardware, edge network or managed hosting in the feature list. Use the existing connection icons in the homepage product summary, followed by a single sentence for language support. Keep the full list off the homepage. Link the diagram, product summary and header actions to the single driver list on the database page. Move the graphic with test totals out of the published assets. Version the shared stylesheet link on every page when its contents change to bypass stale browser and CDN copies. Test all pages, including keyboard, mobile and no-script paths.
 
 | Gap registry | Component | Generation | Check |
 |---|---|---|---|
-| One connector list with working links | COMPOSITION | HAVE | TC-01 |
+| Compact summary and one driver list | COMPOSITION | HAVE | TC-01 |
 | Six self-hostable features and short summaries | COMPOSITION | HAVE | TC-02 |
 | Shared navigation, responsive layout and asset links | EXISTS | HAVE | TC-03 |

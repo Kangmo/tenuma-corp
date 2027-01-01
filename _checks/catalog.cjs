@@ -78,6 +78,18 @@ const pairs = [
         );
         if (file === "index.html") {
           assert.equal(await page.locator(".product-db + .product-term").count(), 1);
+          assert.deepEqual(await page.locator(".product-db .transports li").allInnerTexts(), [
+            "TCP/IP",
+            "Unix sockets",
+            "Shared memory",
+          ]);
+          const summary = await page.locator(".product-db .transports + p").innerText();
+          // The dot in .NET is part of the platform name.
+          assert.deepEqual(summary.match(/[.?!](?=\s|$)/g), ["."]);
+          const clientTerms = new Set(summary.replace(/\.$/, "").split(/[\s,()]+/));
+          for (const [family] of pairs) {
+            for (const term of family.split(" / ")) assert(clientTerms.has(term), term);
+          }
           assert.equal(
             await page.locator(".hero-art span").evaluate((el) => getComputedStyle(el, "::before").content),
             "none",

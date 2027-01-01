@@ -855,6 +855,9 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 13px 24px;
 }
+.product-db .transports {
+  margin: 20px 0;
+}
 .transports li {
   display: flex;
   align-items: center;

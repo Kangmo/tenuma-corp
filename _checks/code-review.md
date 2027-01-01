@@ -11,3 +11,5 @@
 2027-01-01 — Cache correction, reviewed. All stylesheet references use the same revision of style.css. No changes to site routing, DNS or TLS. The old cache hit seen after 64b1add is bypassed by new page loads.
 
 2027-01-01 — Single connector list, reviewed. All connector links resolve to tenuma-dbms.html#connectors. Checked that the homepage anchor inventory and overflow checks run before leaving for the DBMS page. The DBMS and TermStudio product rows are adjacent. Other content and the stylesheet are unchanged.
+
+2027-01-01 — Homepage summary, reviewed. Verified the three connection types, the single sentence against each original family, and the unchanged driver list on the database page. The spacing rule applies only inside the homepage DBMS product. All pages share the same stylesheet revision.
