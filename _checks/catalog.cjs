@@ -73,6 +73,7 @@ const pairs = [
       if (!ids[file]) assert((await page.request.get(link)).ok(), link);
     }
     await page.goto("index.html");
+    assert.doesNotMatch(await page.locator(".product-cloud").innerText(), /edge functions|multi-region/i);
     await page.getByRole("link", { name: "Explore Tenuma Cloud", exact: true }).click();
     assert(page.url().includes("tenuma-cloud.html"));
     const services = [
@@ -81,13 +82,22 @@ const pairs = [
       "Authentication",
       "Real-time updates",
       "File storage",
-      "Edge Functions",
+      "Server-side functions",
     ];
     await page.getByRole("link", { name: "Explore features" }).click();
     assert.equal(new URL(page.url()).hash, "#features");
     assert.deepEqual(await page.locator("#features h3:visible").allTextContents(), services);
     assert.equal(await page.locator("#features article p:visible").count(), services.length);
-    assert.equal(await page.locator("details, input, script[src], #workflow").count(), 0);
+    assert.equal(await page.locator("details, input, #workflow").count(), 0);
+    // The CDN can add an external analytics beacon to the published HTML.
+    const localScripts = await page.locator("script[src]").evaluateAll((nodes) =>
+      nodes
+        .map((node) => new URL(node.src))
+        .filter((url) => url.origin === location.origin)
+        .map((url) => url.pathname),
+    );
+    assert.deepEqual(localScripts, []);
+    assert.doesNotMatch(await page.locator("#features").innerText(), /in memory|global edge|multi-region/i);
     const overview = [
       await page.title(),
       await page.locator('meta[name="description"]').getAttribute("content"),
@@ -95,7 +105,7 @@ const pairs = [
     ].join(" ");
     assert.doesNotMatch(
       overview,
-      /feature catalog|vector search|disaster recovery|queued job|available now|sign up now/i,
+      /edge functions|feature catalog|vector search|disaster recovery|queued job|available now|sign up now/i,
     );
     await page.locator('.cloud-hero a[href="tenuma-dbms.html"]').press("Enter");
     await page.waitForURL("**/tenuma-dbms.html");
