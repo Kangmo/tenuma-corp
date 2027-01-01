@@ -1,9 +1,9 @@
 # Product catalog release
 
-Keep GitHub Pages static. Reuse the brand, navigation, product rows, type, and color tokens. Use HTML for driver pairs and product details. Enhance native disclosure controls with optional local search. Cross-check the supplied chart and product categories. Test normal, narrow, keyboard, and no-script paths before publication.
+Maintain the static Pages site. Reuse the cloud illustration, hero actions and use-case grid. Present six core services in plain HTML with one sentence each. Replace the workflow link with the database product link. Retire the search, disclosures, extra sections, script and associated styles. Keep the home and database summaries consistent. Test all pages, including keyboard, mobile and no-script paths.
 
 | Gap registry | Component | Generation | Check |
 |---|---|---|---|
-| Connectors and report | COMPOSITION | HAVE | TC-01 |
-| Cloud overview, feature groups and search | NEW | HAVE | TC-02 |
+| Connectors and original report | COMPOSITION | HAVE | TC-01 |
+| Six core features and short summaries | COMPOSITION | HAVE | TC-02 |
 | Shared navigation, responsive layout and asset links | EXISTS | HAVE | TC-03 |

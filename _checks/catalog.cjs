@@ -75,42 +75,38 @@ const pairs = [
     await page.goto("index.html");
     await page.getByRole("link", { name: "Explore Tenuma Cloud", exact: true }).click();
     assert(page.url().includes("tenuma-cloud.html"));
-    const groups = page.locator("#features details");
-    assert.equal(await groups.count(), 9);
-    assert.equal(await groups.locator("dt").count(), 95);
-    const search = page.getByRole("searchbox");
-    for (const query of [
-      "row level security",
-      "row-level security",
-      "  identity    provider ",
-      "Realtime",
-      "S3",
-      "SSO",
-      "RAG",
-      "Web3",
-    ]) {
-      await search.fill(query);
-      assert((await page.locator("#features dt:visible").count()) > 0, query);
-    }
-    await search.fill("sAmL");
-    assert.equal(await page.locator("#features details:visible").count(), 1);
-    assert(await page.getByText(/SAML/).first().isVisible());
-    await search.fill("unmatched987");
-    assert.equal(await page.locator("#features details:visible").count(), 0);
-    await page.getByRole("button", { name: "Clear search" }).click();
-    assert.equal(await page.locator("#features details[open]").count(), 1);
-    await page.getByRole("button", { name: "Expand all" }).click();
-    assert.equal(await page.locator("#features details[open]").count(), await groups.count());
-    await page.getByRole("button", { name: "Collapse all" }).click();
-    assert.equal(await page.locator("#features details[open]").count(), 0);
-    await groups.first().locator("summary").press("Enter");
-    assert(await groups.first().locator("dt").first().isVisible());
-    const basic = await browser.newPage({ baseURL, javaScriptEnabled: false });
+    const services = [
+      "Database",
+      "REST API",
+      "Authentication",
+      "Real-time updates",
+      "File storage",
+      "Edge Functions",
+    ];
+    await page.getByRole("link", { name: "Explore features" }).click();
+    assert.equal(new URL(page.url()).hash, "#features");
+    assert.deepEqual(await page.locator("#features h3:visible").allTextContents(), services);
+    assert.equal(await page.locator("#features article p:visible").count(), services.length);
+    assert.equal(await page.locator("details, input, script[src], #workflow").count(), 0);
+    const overview = [
+      await page.title(),
+      await page.locator('meta[name="description"]').getAttribute("content"),
+      await page.locator("main").innerText(),
+    ].join(" ");
+    assert.doesNotMatch(
+      overview,
+      /feature catalog|vector search|disaster recovery|queued job|available now|sign up now/i,
+    );
+    await page.locator('.cloud-hero a[href="tenuma-dbms.html"]').press("Enter");
+    await page.waitForURL("**/tenuma-dbms.html");
+    const basic = await browser.newPage({
+      baseURL,
+      javaScriptEnabled: false,
+      viewport: { width: 320, height: 800 },
+    });
     await basic.goto("tenuma-cloud.html");
-    assert(!(await basic.getByRole("searchbox").isVisible()));
-    const last = basic.locator("#features details").last();
-    await last.locator("summary").click();
-    assert(await last.locator("dt").first().isVisible());
+    await basic.getByRole("link", { name: "Explore features" }).click();
+    assert.deepEqual(await basic.locator("#features h3:visible").allTextContents(), services);
     assert.deepEqual(errors, []);
     console.log(
       "PASS",
@@ -119,10 +115,8 @@ const pairs = [
       "pages, 6 widths,",
       new Set(links).size,
       "destinations,",
-      await groups.count(),
-      "feature groups,",
-      await groups.locator("dt").count(),
-      "features",
+      services.length,
+      "core features",
     );
   } finally {
     await browser.close();
