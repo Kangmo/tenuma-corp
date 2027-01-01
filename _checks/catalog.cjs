@@ -77,7 +77,25 @@ const pairs = [
           0,
         );
         if (file === "index.html") {
-          assert.equal(await page.locator(".product-db + .product-term").count(), 1);
+          assert.deepEqual(
+            await page
+              .locator("main > .product")
+              .evaluateAll((sections) =>
+                sections.map((section) => [
+                  section.querySelector(".product-index").innerText,
+                  section.querySelector("h2").innerText,
+                ]),
+              ),
+            [
+              ["01 / DATA PLATFORM", "Tenuma DBMS"],
+              ["02 / CLOUD PLATFORM", "Tenuma Cloud"],
+              ["03 / DEVELOPER TOOLS", "TermStudio"],
+            ],
+          );
+          assert.equal(
+            await page.locator('.price-card:has(a[href="termstudio.html"]) .price-top span').innerText(),
+            "03 / DEVELOPER TOOLS",
+          );
           assert.deepEqual(await page.locator(".product-db .transports li").allInnerTexts(), [
             "TCP/IP",
             "Unix sockets",
@@ -95,6 +113,12 @@ const pairs = [
             "none",
           );
         }
+      }
+      if (database || file === "index.html") {
+        assert.equal(
+          await page.locator('#use-cases article:nth-child(2):has(a[href="tenuma-cloud.html"]) span').innerText(),
+          "02 / CLOUD",
+        );
       }
       assert(await page.locator('nav a[href="tenuma-cloud.html"]').count());
       assert(await page.locator('nav a[href="termstudio.html"]').count());

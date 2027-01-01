@@ -13,3 +13,5 @@
 2027-01-01 — Single connector list, reviewed. All connector links resolve to tenuma-dbms.html#connectors. Checked that the homepage anchor inventory and overflow checks run before leaving for the DBMS page. The DBMS and TermStudio product rows are adjacent. Other content and the stylesheet are unchanged.
 
 2027-01-01 — Homepage summary, reviewed. Verified the three connection types, the single sentence against each original family, and the unchanged driver list on the database page. The spacing rule applies only inside the homepage DBMS product. All pages share the same stylesheet revision.
+
+2027-01-01 — Product order, reviewed. The product labels and reading order match the navigation. Both use-case lists place Cloud second. TermStudio carries 03 on the product and pricing sections. Verified that prices, product copy, links and assets are unchanged.
